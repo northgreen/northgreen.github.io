@@ -1,0 +1,86 @@
+.phigros-tool {
+  margin: 1.5rem 0;
+  padding: 1.25rem;
+  border: 1px solid var(--table-border);
+  border-radius: 10px;
+  background: var(--white-main);
+  box-shadow: var(--card-shadow);
+}
+
+.phigros-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
+  margin: 1rem 0;
+}
+
+.phigros-form-grid label {
+  display: grid;
+  gap: 5px;
+  font-size: .9em;
+}
+
+.phigros-form-grid input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px 8px;
+  color: inherit;
+  border: 1px solid var(--table-border);
+  border-radius: 5px;
+  background: transparent;
+}
+
+.phigros-tool button {
+  padding: 8px 16px;
+  color: var(--white-main);
+  border: 0;
+  border-radius: 5px;
+  background: var(--black-main);
+  cursor: pointer;
+}
+
+.phigros-result dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 18px;
+  margin-bottom: 0;
+}
+
+.phigros-result dt { font-weight: 600; }
+.phigros-result dd { margin: 0; }
+
+.phigros-error {
+  padding: 8px 10px;
+  color: #a33;
+  border-left: 3px solid #a33;
+}
+
+.phigros-table-wrap { overflow-x: auto; }
+.phigros-table-wrap table { min-width: 560px; }
+
+.phigros-page-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.phigros-page-select select {
+  padding: 6px 8px;
+  color: inherit;
+  border: 1px solid var(--table-border);
+  border-radius: 5px;
+  background: transparent;
+}
+
+.phigros-rounding-note {
+  margin: 0 0 8px;
+  font-size: .85em;
+  opacity: .75;
+}
+
+.phigros-rounding-mark {
+  margin-left: 2px;
+  color: var(--primary-color);
+  font-weight: 700;
+}
