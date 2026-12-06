@@ -1,0 +1,12 @@
+#+TITLE: {{ title }}
+#+DATE: {{ date }}
+#+FILETAGS:
+#+DESCRIPTION:
+#+OPTIONS: toc:nil num:nil
+
+* 第一节
+:PROPERTIES:
+:CUSTOM_ID: first-section
+:END:
+
+在这里写正文

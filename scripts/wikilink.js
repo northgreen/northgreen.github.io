@@ -8,6 +8,8 @@ const WIKILINK_REGEX = /\[\[([^\[\]\|\#]+?)(?:#([^\[\]\|]*?))?(?:\|([^\[\]]*?))?
 const EMBED_REGEX = /!\[\[([^\[\]\|\#]+?)(?:#([^\[\]\|]*?))?(?:\|([^\[\]]*?))?\]\]/g;
 
 function wikilinkFilter(data) {
+  // Org owns its link syntax, including literal links inside source blocks.
+  if (data && /\.org$/i.test(data.source || data.full_source || '')) return data;
   // Guard: 如果没有 Hexo 上下文或内容为空，直接返回
   if (!this || !this.locals || !data || !data.content) {
     return data;

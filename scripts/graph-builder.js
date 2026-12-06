@@ -83,7 +83,7 @@ function graphBuilderFilter() {
     const linkRegex = /<a\s+(?:[^>]*?\s+)?href="([^"]+)"/gi;
     let match;
     while ((match = linkRegex.exec(content)) !== null) {
-      const href = match[1];
+      const href = match[1].split(/[?#]/)[0];
       // 只取本站内部链接（以 / 开头，不包含 ://，不是纯锚点）
       if (href.startsWith('/') && !href.includes('://') && href !== '/') {
         // 去掉可能存在的 .html 后缀和 trailing slash

@@ -1,10 +1,12 @@
 'use strict';
 
+const { formatPostDate } = require('../lib/post-date');
+
 // 递归构建文件夹树结构
 // 从 post.source（如 "_posts/qwq/vev/test.md"）提取目录层次
 // 返回树结构：{ name, path, children: [], posts: [], totalCount }
 
-function buildFolderTree(posts) {
+function buildFolderTree(posts, timezone) {
   var root = {
     name: '_root',
     path: '',
@@ -20,7 +22,7 @@ function buildFolderTree(posts) {
     var sourcePath = post.source || '';
     var relativePath = sourcePath.replace(/^_posts[\/\\]?/, '');
     var parts = relativePath.split(/[\/\\]/);
-    var fileName = parts.pop().replace(/\.md$/, '');  // 去掉 .md 扩展名
+    var fileName = parts.pop().replace(/\.(md|org)$/i, '');
 
     // 构建该文章所在目录的路径
     var dirPath = parts.join('/');
@@ -51,7 +53,7 @@ function buildFolderTree(posts) {
     var postInfo = {
       title: post.title || fileName,
       path: post.path || '',
-      date: post.date ? post.date.format('YYYY-MM-DD') : '',
+      date: formatPostDate(post, timezone),
       excerpt: post.excerpt || ''
     };
     dirMap[dirPath].posts.push(postInfo);
@@ -83,5 +85,5 @@ function buildFolderTree(posts) {
 }
 
 hexo.extend.helper.register('build_folder_tree', function(posts) {
-  return buildFolderTree(posts);
+  return buildFolderTree(posts, this.config.timezone);
 });

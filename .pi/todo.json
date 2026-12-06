@@ -1,0 +1,35 @@
+{
+	"items": [
+		{
+			"id": "T-001",
+			"text": "实现 Org 新文章创建、元数据和 HTML 渲染及站内链接",
+			"status": "done",
+			"priority": "high",
+			"assignee": "PI",
+			"createdAt": "2026-12-06T07:40:19.616Z",
+			"updatedAt": "2026-12-06T08:01:42.146Z",
+			"blockedBy": ""
+		},
+		{
+			"id": "T-002",
+			"text": "适配现有过滤器，添加 Org 创建命令、写作模板和用户说明",
+			"status": "done",
+			"priority": "high",
+			"assignee": "PI",
+			"createdAt": "2026-12-06T07:42:07.421Z",
+			"updatedAt": "2026-12-06T08:01:42.147Z",
+			"blockedBy": ""
+		},
+		{
+			"id": "T-003",
+			"text": "运行完整构建与测试，用浏览器检查 Org 页面和导航，再完成代码检查",
+			"status": "done",
+			"priority": "high",
+			"assignee": "PI",
+			"createdAt": "2026-12-06T07:46:11.241Z",
+			"updatedAt": "2026-12-06T08:01:42.147Z",
+			"blockedBy": ""
+		}
+	],
+	"counter": 3
+}

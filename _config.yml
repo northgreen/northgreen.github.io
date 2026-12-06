@@ -32,6 +32,10 @@ skip_render:
 
 # Writing
 new_post_name: :title.md # File name of new posts
+# Native Org export (Emacs must also be installed in the deployment environment)
+org:
+  emacs: emacs
+  timeout: 30000 # milliseconds per article
 default_layout: post
 titlecase: false # Transform title into titlecase
 external_link:
@@ -144,4 +148,3 @@ og_image:
 ## Docs: https://hexo.io/docs/one-command-deployment
 deploy:
   type: ''
-

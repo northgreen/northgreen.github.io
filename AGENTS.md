@@ -11,6 +11,7 @@
 npm run build       # hexo generate — creates public/
 npm run clean       # hexo clean — deletes db.json + public/
 npm run server      # hexo server — dev server at localhost:4000
+npm run new:org -- "Title" --slug filename  # creates source/_posts/filename.org
 npm test            # vitest run — requires `public/contentIndex.json` (build first)
 npm run test:watch  # vitest in watch mode
 ```
@@ -63,6 +64,13 @@ The scripts use `this.locals.get('posts')` and `this.locals.get('pages')` — th
 - **Prerequisite**: `npm run build` before running integration tests (`navigation-integration.test.js` needs `public/contentIndex.json`)
 
 ## Critical Gotchas
+
+- **Org authoring**: `scripts/org.js` registers the Emacs-backed renderer and metadata synchronization (`before_generate`, priority 5, before Hexo's article rendering). `lib/org/` holds metadata, process and HTML-export logic; helpers belong outside `scripts/` because Hexo executes every script there.
+- **Org metadata**: opening native `#+TITLE` and `#+DATE` are required. `FILETAGS` uses `:tag:other:`; `CATEGORIES` uses whitespace-separated hierarchy; `DESCRIPTION` supplies search/OG summaries. Optional fields are cleared on regeneration. YAML/Org mixed headers are rejected.
+- **Org runtime**: deployment builds require Emacs with Org HTML export. `_config.yml` uses `org.emacs` (executable) and `org.timeout` (positive integer milliseconds). Babel and Nunjucks execution are disabled; source is restored around Markdown-only pre-render filters.
+- **Org links**: AST-based `file:other.org` / `.md` links resolve to actual article routes; `::#CUSTOM_ID` supports stable Org section links. Missing article targets stop generation. Source/example blocks remain literal.
+- **Date rendering**: Org stores the real UTC instant. `post_permalink` applies the site timezone to Org route dates; `lib/post-date.js` formats directory and OG dates on a clone so UTC build environments match the configured site timezone.
+- **Org tests**: `test/org.test.js` uses real Emacs exports; `test/org-integration.test.js` creates an isolated Hexo site and tests updates, relationship clearing and UTC-process/Shanghai-site behavior. The writable example is `source/_posts/org-writing.org`, with creation template `scaffolds/org.org`.
 
 1. **SCSS `:root` isolation** — `hexo-renderer-sass` treats each partial independently. CSS variables must be declared exactly once in `_variables.scss:root`.
 2. **`contentIndex.json` is an array** — `graph.js` must iterate with indexed `for` loop (not `for...in`).

@@ -94,6 +94,13 @@ describe('wikilink.js - Wikilink 解析器', () => {
     expect(result.content).not.toContain('[[');
   });
 
+  it('preserves native Org links and source block literals', () => {
+    const content = '[[https://orgmode.org][Org]]\n#+begin_src text\n[[test]]\n#+end_src';
+    const filters = global.hexo.extend.filter.get('before_post_render');
+    const data = { source: '_posts/native.org', content };
+    expect(filters[0].call(mockHexo, data).content).toBe(content);
+  });
+
   // ==============================================================
   // 测试点 2: [[Title|Alias]] → [Alias](/path/to/title/)
   // ==============================================================

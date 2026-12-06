@@ -7,6 +7,7 @@ const CALLOUT_OPEN = /^(\s*)> \[!(\w+)\]\s*(.*)$/;  // > [!note] title
 const CALLOUT_LINE = /^(\s*)>\s(.+)$/;              // > content
 
 function transformCalloutSyntax(data) {
+  if (data && /\.org$/i.test(data.source || data.full_source || '')) return data;
   // 提前退出：没有 Hexo 上下文或空内容
   if (!this || !this.locals || !data || !data.content) {
     return data;

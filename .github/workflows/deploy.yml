@@ -40,6 +40,11 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Install Emacs for Org export
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends emacs-nox
+
       - name: Install Chromium for Puppeteer (OG images)
         run: npx puppeteer browsers install chrome
 

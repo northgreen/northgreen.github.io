@@ -9,6 +9,7 @@ var rMermaidBlock = /^(`{3,})\s*mermaid\s*\n([\s\S]*?)\n\1\s*$/gm;
 // 在 before_post_render 阶段将 ```mermaid 代码块替换为原始 HTML
 // 在 backtick_code_block 过滤器（优先级 10）之前运行，绕过 highlight.js
 function transformMermaidBlocks(data) {
+  if (data && /\.org$/i.test(data.source || data.full_source || '')) return data;
   // 提前退出：没有内容或没有 mermaid 代码块
   if (!data || !data.content || !data.content.includes('```mermaid')) {
     return data;

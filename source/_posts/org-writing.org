@@ -1,0 +1,75 @@
+#+TITLE: 使用 Org 编写博客
+#+DATE: 2026-12-06 12:00:00
+#+FILETAGS: :Org:Emacs:
+#+DESCRIPTION: 用 Org 原生语法书写文章，直接发布到 Hexo 博客
+#+OPTIONS: toc:nil num:nil
+
+* 开始写作
+:PROPERTIES:
+:CUSTOM_ID: getting-started
+:END:
+
+在项目目录运行下面的命令，就会创建 =source/_posts/my-first-org-post.org= ：
+
+#+begin_src sh
+npm run new:org -- "我的第一篇 Org 文章" --slug my-first-org-post
+#+end_src
+
+文章头使用 =#+TITLE= 、 =#+DATE= 、 =#+FILETAGS= 和 =#+DESCRIPTION= 
+标签写成 =:Org:Emacs:= ，日期可以写成 =2026-12-06= 或 =[2026-12-06 Sun 12:00]= 
+可选的 =#+CATEGORIES: 技术 Emacs= 表示按顺序嵌套的分类。
+
+* 正文格式
+:PROPERTIES:
+:CUSTOM_ID: formatting
+:END:
+
+可以写 *粗体* 、 /斜体/ 、 =行内代码= ，也可以插入列表：
+
+- 使用 Emacs 的 Org mode 编辑
+- 保存文件
+- 运行 =npm run build= 生成网站
+
+| 功能 | Org 写法 |
+|------+----------|
+| 标题 | 星号开头 |
+| 表格 | 竖线分列 |
+| 代码 | src 块   |
+
+下面是一段 Python 代码。构建博客时只展示代码：
+
+#+begin_src python
+message = "Hello, Org!"
+print(message)
+#+end_src
+
+脚注也可以直接使用。[fn:org]
+
+* 链接与图片
+:PROPERTIES:
+:CUSTOM_ID: links
+:END:
+
+外部链接使用 [[https://orgmode.org][Org 官方网站]]。
+站内文章可以直接链接源文件，例如 [[file:obsidian-features.md][Obsidian 风格功能演示]]。
+同一篇文章的固定标题锚点可以这样引用：[[#getting-started][回到开始写作]]。
+
+跨 Org 文章可以使用下面的写法：
+
+#+begin_example
+[[file:other.org::#section-id][另一篇文章的章节]]
+#+end_example
+
+目标标题的属性抽屉中需要写 =:CUSTOM_ID: section-id= 
+
+图片文件放在 =source/image/= 下，写法如下：
+
+#+begin_example
+[[/image/example.png]]
+#+end_example
+
+例如，这是本站的 GitHub 图标：
+
+[[/image/icon/github.png]]
+
+[fn:org] 博客使用 Emacs 自带的 HTML 导出器处理 Org 正文。

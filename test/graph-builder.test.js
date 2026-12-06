@@ -126,6 +126,12 @@ describe('graph-builder', () => {
   // 测试点 2: 正确解析 HTML 链接并生成 links
   // ==============================================================
   describe('正确解析 HTML 链接并生成 links', () => {
+    it('应将带标题锚点和查询参数的链接归入目标文章', () => {
+      const target = createMockDoc({ slug: 'org-target', permalink: 'http://localhost:4000/org-target/' });
+      const source = createMockDoc({ content: '<a href="/org-target/?view=full#stable-heading">Org</a>' });
+      const nodes = runWithContext([source, target]);
+      expect(nodes.find(node => node.id === 'test-page/').links).toEqual(['org-target/']);
+    });
     it('应解析 <a href="/path/"> 链接（带尾部斜杠）', () => {
       const target = createMockDoc({
         slug: 'other-page',
